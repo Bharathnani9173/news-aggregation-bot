@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Aggregation Bot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<center>
+    <header>
+        <h1>Public News Aggregation Bot</h1>
+        <p>Latest News Updates</p>
+        <p id="last-updated">Last updated: Loading...</p>
+        <select id="category" onchange="fetchNews()">
+            <option value="general">General</option>
+            <option value="sports">Sports</option>
+            <option value="technology">Technology</option>
+            <option value="business">Business</option>
+            <option value="entertainment">Entertainment</option>
+        </select>
+        <button onclick="fetchNews()">Refresh News</button>
+    </header>
+</center>
+    <main>
+        <div id="news-container">
+            <p>Loading news...</p>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
